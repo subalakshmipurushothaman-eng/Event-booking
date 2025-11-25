@@ -1,0 +1,399 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Fest - Event Categories</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌈 Background */
+    body {
+      margin: 0;
+      padding: 0;
+      /* background: url("{% static 'image/event3_image.jpg'%}") no-repeat center center fixed; */
+      background-size: cover;
+      font-family: "Quicksand", sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 🌟 Header */
+    header {
+      text-align: center;
+      color: #fff;
+      font-size: 42px;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      padding: 35px 10px 15px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+      border-bottom: 3px solid #fff;
+      letter-spacing: 1.5px;
+      text-shadow: 2px 2px 8px rgba(255,255,255,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* 🔍 Search Bar */
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0 40px;
+    }
+
+    .search-bar {
+      width: 70%;
+      max-width: 500px;
+      padding: 14px 20px;
+      border-radius: 40px;
+      /* border: none; */
+      border-color: #1a1a1a;
+      font-size: 18px;
+      font-family: "Quicksand", sans-serif;
+      box-shadow: 0 0 25px rgba(255,255,255,0.3);
+      background: rgba(200, 200, 255, 0.2);
+      backdrop-filter: blur(6px);
+      color: black;
+      outline: none;
+      transition: 0.4s;
+    }
+
+    .search-bar::placeholder {
+      color: grey;
+      letter-spacing: 1px;
+    }
+
+    .search-bar:focus {
+      box-shadow: 0 0 40px rgba(255, 183, 77, 0.8);
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* ✨ Card Section */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 40px;
+    }
+
+    /* 📸 Image Section Styling */
+.image {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  animation: fadeIn 1.2s ease;
+}
+
+.image img {
+  width: 90%;
+  max-width: 850px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+  border: 3px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(5px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover glow */
+.image img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 45px rgba(255,255,255,0.45);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.image2 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  animation: fadeIn2 1.2s ease;
+}
+
+.image2 img {
+  width: 90%;
+  max-width: 850px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+  border: 3px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(5px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover glow */
+.image2 img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 45px rgba(255,255,255,0.45);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn2 {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.image3 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  animation: fadeIn3 1.2s ease;
+}
+
+.image3 img {
+  width: 90%;
+  max-width: 850px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+  border: 3px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(5px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover glow */
+.image3 img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 45px rgba(255,255,255,0.45);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn3 {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.image4 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+  animation: fadeIn3 1.2s ease;
+}
+
+.image4 img {
+  width: 90%;
+  max-width: 850px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+  border: 3px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(5px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover glow */
+.image4 img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 45px rgba(255,255,255,0.45);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn4 {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+    .category-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+      margin: 35px 0;
+      padding: 25px 30px;
+      animation: fadeIn 1s ease;
+      transition: transform 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+    }
+
+    .category-title {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: rgb(128, 128, 255);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 1px 1px 6px rgba(255,255,255,0.3);
+      font-family: "Playfair Display", serif;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 15px;
+    }
+
+    li a {
+      display: block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    li a:hover {
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      color: #fff;
+      transform: scale(1.07);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .home-link {
+      text-align: center;
+      margin: 60px 0;
+    }
+
+    .home-link a {
+      text-decoration: none;
+      /* background: linear-gradient(135deg, grey); */
+      color: #003366;
+      /* padding: 15px 35px; */
+      /* border-radius: 15px; */
+      font-size: 15px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      /* box-shadow: 0 6px 20px rgba(0,0,0,0.3); */
+    }
+
+    /* .home-link a:hover {
+      background: linear-gradient(135deg, #38f9d7, #43e97b);
+      transform: scale(1.1);
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    } */
+
+    /* ✨ Floating Glow Dots */
+    .light {
+      position: fixed;
+      width: 15px;
+      height: 15px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 50%;
+      animation: floatUp 10s linear infinite;
+      filter: blur(2px);
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0.7; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Glow Lights -->
+  <div class="light" style="left:10%; animation-delay:0s;"></div>
+  <div class="light" style="left:50%; animation-delay:2s;"></div>
+  <div class="light" style="left:80%; animation-delay:4s;"></div>
+
+  <header> Select Your Favorite Fest </header>
+
+  <!-- 🔍 Search Bar -->
+  <div class="search-container">
+    <input type="text" id="searchInput" class="search-bar" placeholder="🔍 Search for a fest...">
+  </div>
+
+  <main id="festContainer">
+    <div class="image">
+    <img src="{% static 'image/education_image.jpeg' %}" alt="">
+    </div>
+    <div class="category-card">
+      <div class="category-title"><span>🎓</span> Educational / College Events</div>
+      <ul>
+        <li><a href="{% url 'select_fest' %}">Cultural Fest</a></li>
+        <li><a href="{% url 'select_fest' %}">Tech Fest</a></li>
+        <li><a href="{% url 'select_fest' %}">Sports Day</a></li>
+        <li><a href="{% url 'select_fest' %}">Workshop</a></li>
+        <li><a href="{% url 'select_fest' %}">Exhibition</a></li>
+      </ul>
+    </div>
+
+    <div class="image2">
+      <img src="{% static 'image/Corporate_image.jpg' %}" alt="">
+    </div>
+   
+    <div class="category-card">
+      <div class="category-title"><span>🏢</span> Corporate / Business Events</div>
+      <ul>
+        <li><a href="{% url 'select_fest' %}">Product Launch</a></li>
+        <li><a href="{% url 'select_fest' %}">Award Ceremony</a></li>
+        <li><a href="{% url 'select_fest' %}">Workshop</a></li>
+        <li><a href="{% url 'select_fest' %}">Trade Show</a></li>
+        <li><a href="{% url 'select_fest' %}">Press Conference</a></li>
+      </ul>
+    </div>
+
+    <div class="image3">
+      <img src="{% static 'image/public_image.jpeg' %}" alt="">
+    </div>
+
+    <div class="category-card">
+      <div class="category-title"><span>🎭</span> Entertainment & Public Events</div>
+      <ul>
+        <li><a href="{% url 'select_fest' %}">Music Concert</a></li>
+        <li><a href="{% url 'select_fest' %}">Stand-Up Comedy</a></li>
+        <li><a href="{% url 'select_fest' %}">Art Show</a></li>
+        <li><a href="{% url 'select_fest' %}">Charity Event</a></li>
+        <li><a href="{% url 'select_fest' %}">Book Fair</a></li>
+      </ul>
+    </div>
+
+    <div class="image4">
+      <img src="{% static 'image/sports_image.png' %}" alt="">
+    </div>
+
+    <div class="category-card">
+      <div class="category-title"><span>🏆</span> Sports & Outdoor Events</div>
+      <ul>
+        <li><a href="{% url 'select_fest' %}">Marathon</a></li>
+        <li><a href="{% url 'select_fest' %}">Football Tournament</a></li>
+        <li><a href="{% url 'select_fest' %}">Chess Match</a></li>
+        <li><a href="{% url 'select_fest' %}">Cycling Race</a></li>
+        <li><a href="{% url 'select_fest' %}">E-Sports Challenge</a></li>
+      </ul>
+    </div>
+
+    <div class="home-link">
+      <a href="{% url 'home' %}"> Back to Home</a>
+    </div>
+  </main>
+
+  <!-- 🔎 JavaScript Filter -->
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keyup', function() {
+      const filter = searchInput.value.toLowerCase();
+      const links = document.querySelectorAll('#festContainer a');
+      links.forEach(link => {
+        link.style.display = link.textContent.toLowerCase().includes(filter) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

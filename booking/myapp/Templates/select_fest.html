@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Booking 2025</title>
+
+  <!-- 🌸 Font Import -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌈 Body Styling */
+    body {
+      font-family: "Quicksand", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #f8e1f4, #e1f0ff, #fff6e5);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #333;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🌟 Header */
+    header {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      width: 100%;
+      text-align: center;
+      color: white;
+      padding: 50px 0;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-family: "Dancing Script", cursive;
+      font-size: 48px;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      margin-top: 10px;
+    }
+
+    /* 🎟️ Container */
+    .container {
+      /* background: white; */
+      background: url("{% static 'image/select1_image.jpeg' %}") no-repeat center center fixed;
+      background-size: cover;
+      width: 90%;
+      max-width: 850px;
+      border-radius: 20px;
+      margin-top: -50px;
+      padding: 35px 45px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      position: static;
+      z-index: 2;
+      animation: fadeIn 1s ease-in;
+    }
+ 
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    } 
+
+    /* 📅 Event Info */
+    .event-info {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .event-info h2 {
+      font-size: 30px;
+      color: #ff6b81;
+      margin-bottom: 10px;
+    }
+
+    .event-info p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    /* 📋 Booking Form */
+    .booking-form {
+      /* background: #fef6ff; */
+      background-color: transparent;
+      border: 2px solid white;
+      border-radius: 15px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .booking-form:hover {
+      box-shadow: 0 5px 20px rgba(255, 182, 193, 0.3);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #444;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 7px;
+      border: 1.5px solid gray;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+      background-color: transparent;
+    }
+
+    input:focus, select:focus {
+      border-color: #ff6b81;
+      box-shadow: 0 0 8px rgba(255, 107, 129, 0.4);
+    }
+
+    /* 💖 Button */
+    #type {
+      /* background: linear-gradient(135deg, #ff75d1, #ff7eee); */
+      /* border: 1px solid black; */
+      color: rgb(140, 0, 255);
+      /* border-radius: 12px; */
+      /* padding: 14px; */
+      font-size: 18px;
+      /* height: 10px; */
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      /* margin-top: 25px; */
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    #type:hover {
+      /* background: linear-gradient(135deg, #ff9a9e, #fecfef); */
+      transform: scale(1.05);
+      /* box-shadow: 0 6px 18px rgba(255, 121, 173, 0.4); */
+    }
+
+    /* ✨ Footer */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #777;
+      padding-bottom: 20px;
+    }
+
+    .footer span {
+      color: #ff6b81;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1> Event Management 2025</h1>
+    <p>Join the celebration of Culture • Music • Art • Sports</p>
+  </header>
+
+  <div class="container">
+    <div class="event-info">
+      <h2>{{ event.name }}</h2>
+      <p>{{ event.description }}</p>
+      <p><strong>Date:</strong> {{ 2025 }}</p>
+      <p><strong>Venue:</strong> {{ "Events" }}</p>
+      <p><strong>Available Seats:</strong> {{ 200 }}</p>
+    </div>
+
+    <div class="booking-form">
+      <h3 style="text-align:center; color:#ff6b81; margin-bottom:20px;">Book Your Pass 🎫</h3>
+      <form method="POST">
+        {% csrf_token %}
+        <div class="form-grid">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+          </div>
+
+          <div>
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+          </div>
+
+          <div>
+            <label for="seats">Number of Passes</label>
+            <input type="number" id="seats" name="seats" min="1" max="{{ event.available_seats }}" placeholder="How many seats?" required>
+          </div>
+
+          <div>
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">-- Select Category --</option>
+              <option value="Student">Student</option>
+              <option value="Staff">Staff</option>
+              <option value="Guest">Guest</option>
+            </select>
+          </div>
+        </div>
+        <div id="type">
+        <a href="{% url 'payment'%}" class="btn">Book Now </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 <span>Fest Booking</span> | Celebrate with Joy 💫</p>
+  </div>
+</body>
+</html>

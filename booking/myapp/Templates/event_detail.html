@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ event.name }} - Details</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: url("{% static 'image/event1_image.jpeg' %}") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(6px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      margin: 70px auto;
+      background: white;
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e88e5;
+    }
+
+    .info {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+
+    .btn {
+      display: block;
+      width: fit-content;
+      margin: auto;
+      background: #1e88e5;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="container">
+    <h2>{{ event.name }}</h2>
+
+    <p>{{ event.description }}</p>
+
+    <div class="info">
+      <p><strong>📍 Venue:</strong> {{ event.location }}</p>
+      <p><strong>📅 Date:</strong> {{ event.date }}</p>
+      <p><strong>🕒 Time:</strong> {{ event.time }}</p>
+      <p><strong>🎟 Available Seats:</strong> {{ event.available_seats }}</p>
+    </div>
+
+    <!-- <a href="{% url 'book_event' event.id %}">Book Now</a> -->
+    {% for event in events %}
+    <a href="{% url 'book_event' event.id %}">Book Now</a>
+    {% endfor %}
+
+
+    <p style="text-align:center; margin-top:20px;">
+      <a href="{% url 'event_list' %}">← Back to Events</a>
+    </p>
+  </div>
+</body>
+</html>
